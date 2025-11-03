@@ -17,11 +17,7 @@ class TestCreateOrder:
             }
               headers = {'Authorization': auth_token}
          with allure.step("Создаем заказ с авторизацией"): 
-              response = requests.post(
-                URLs.BASE_URL + URLs.ORDERS, 
-                json=payload, 
-                headers=headers
-            )
+              response = requests.post(URLs.ORDERS, json=payload, headers=headers)
          with allure.step("Проверяем успешное создание заказа"):
               assert response.status_code == 200
               assert response.json()["success"] == True
@@ -37,7 +33,7 @@ class TestCreateOrder:
                 "ingredients": ingredients_data
             }
          with allure.step("Пытаемся создать заказ без авторизации"):
-              response = requests.post(URLs.BASE_URL + URLs.ORDERS, json=payload)
+              response = requests.post(URLs.ORDERS, json=payload)
 
          # В требованиях написано: Только авторизованные пользователи могут делать заказ 
          with allure.step("Проверяем что заказ НЕ создается без авторизации"):
@@ -54,11 +50,7 @@ class TestCreateOrder:
                 "ingredients": []
             }
               headers = {'Authorization': auth_token}
-              response = requests.post(
-                URLs.BASE_URL + URLs.ORDERS, 
-                json=payload, 
-                headers=headers
-            )
+              response = requests.post(URLs.ORDERS, json=payload, headers=headers)
          with allure.step("Проверяем ошибку валидации"):
               assert response.status_code == 400
               assert response.json()["success"] == False
@@ -66,17 +58,14 @@ class TestCreateOrder:
 
 
     @allure.title("Создание заказа с неверным хешем ингредиентов")
-    def test_create_order_with_invalid_ingredients(self, auth_token, invalid_ingredients_data):
+    def test_create_order_with_invalid_ingredients(self, auth_token):
          with allure.step("Пытаемся создать заказ с невалидными ингредиентами"):
+              invalid_ingredients = ["invalid_id_123", "wrong_hash_456"]
               payload = {
-                "ingredients": invalid_ingredients_data
+                "ingredients": invalid_ingredients
             }
               headers = {'Authorization': auth_token}
-              response = requests.post(
-                URLs.BASE_URL + URLs.ORDERS, 
-                json=payload, 
-                headers=headers
-            )
+              response = requests.post(URLs.ORDERS, json=payload, headers=headers)            
          with allure.step("Проверяем ошибку сервера"):
               assert response.status_code == 500
 
@@ -87,11 +76,7 @@ class TestCreateOrder:
                 "ingredients": DataHelper.get_valid_ingredients()
             }
               headers = {'Authorization': auth_token}
-              response = requests.post(
-                URLs.BASE_URL + URLs.ORDERS, 
-                json=payload, 
-                headers=headers
-            )
+              response = requests.post(URLs.ORDERS, json=payload, headers=headers)
          with allure.step("Проверяем успешное создание"): 
               assert response.status_code == 200
               assert response.json()["success"] == True

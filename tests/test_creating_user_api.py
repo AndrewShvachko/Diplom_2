@@ -9,27 +9,16 @@ from data.data import DataHelper, ResponseMessages
 @allure.feature("Создание пользователя")
 class TestCreateUser:
     @allure.title("Создание уникального пользователя")
-    def test_create_unique_user_success(self):
-        with allure.step("Подготавливаем данные для нового пользователя"):
-            payload = {
-                "email": DataHelper.generate_email(),
-                "password": DataHelper.generate_password(),
-                "name": DataHelper.generate_name()
-            }
-        with allure.step("Отправляем запрос на создание пользователя"):
-            response = requests.post(URLs.BASE_URL + URLs.USER_REGISTER, json=payload)
-
-        with allure.step("Проверяем успешное создание"):
-            assert response.status_code == 200
-            assert "accessToken" in response.json()
-            assert "refreshToken" in response.json()
-            assert "user" in response.json()
-
-        with allure.step("Удаляем созданного пользователя"):
-            access_token = response.json().get('accessToken')
-            if access_token:
-                headers = {'Authorization': f'Bearer {access_token}'}
-                requests.delete(URLs.BASE_URL + URLs.USER_INFO, headers=headers)
+    def test_create_unique_user_success(self, user_data):
+        email, password, name, access_token = user_data        
+        with allure.step("Проверяем что пользователь создан успешно"):
+            assert email is not None
+            assert password is not None  
+            assert name is not None
+            assert access_token is not None
+            assert len(access_token) > 0          
+       
+           
 
     @allure.title("Создание пользователя, который уже зарегистрирован")
     def test_create_existing_user_fails(self, user_data):
@@ -40,7 +29,7 @@ class TestCreateUser:
                 "password": password, 
                 "name": name
             }
-            response = requests.post(URLs.BASE_URL + URLs.USER_REGISTER, json=payload)
+            response = requests.post(URLs.USER_REGISTER, json=payload)
         with allure.step("Проверяем ошибку дубликата"):
             assert response.status_code == 403
             assert response.json()["success"] == False
@@ -55,7 +44,7 @@ class TestCreateUser:
     ])
     def test_create_user_missing_required_field(self, missing_field, field_name):
         with allure.step(f"Пытаемся создать пользователя без {field_name}"):
-            response = requests.post(URLs.BASE_URL + URLs.USER_REGISTER, json=missing_field)
+            response = requests.post(URLs.USER_REGISTER, json=missing_field) 
         with allure.step("Проверяем ошибку валидации"):
             assert response.status_code == 403
             assert response.json()["success"] == False

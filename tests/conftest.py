@@ -19,7 +19,7 @@ def user_data():
             "name": name
         }
     with allure.step("Создаем пользователя в системе"):
-        response = requests.post(URLs.BASE_URL + URLs.USER_REGISTER, json=payload)
+        response = requests.post(URLs.USER_REGISTER, json=payload)
         assert response.status_code == 200, "Не удалось создать пользователя"
 
     access_token = response.json().get('accessToken')
@@ -30,8 +30,8 @@ def user_data():
     with allure.step("Удаляем пользователя после теста"):
         if access_token:
             headers = {'Authorization': access_token}
-            requests.delete(URLs.BASE_URL + URLs.USER_INFO, headers=headers)
-
+            requests.delete(URLs.USER_INFO, headers=headers)
+            
 @pytest.fixture
 def auth_token(user_data):
     email, password, name, token = user_data
@@ -41,7 +41,7 @@ def auth_token(user_data):
 @pytest.fixture
 def ingredients_data():
     with allure.step("Получаем список ингредиентов из API"):
-        response = requests.get(URLs.BASE_URL + URLs.INGREDIENTS)
+        response = requests.get(URLs.INGREDIENTS) 
         assert response.status_code == 200, "Не удалось получить ингредиенты"
         assert response.json()["success"] == True, "API вернуло ошибку"
 
@@ -50,9 +50,7 @@ def ingredients_data():
 
         return valid_ingredient_ids
     
-@pytest.fixture
-def invalid_ingredients_data():
-    return ["invalid_id_123", "wrong_hash_456"]
+
     
 
    

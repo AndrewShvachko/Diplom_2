@@ -16,7 +16,7 @@ class TestLoginUser:
                 "email": email,
                 "password": password
             }
-            response = requests.post(URLs.BASE_URL + URLs.USER_LOGIN, json=payload)
+            response = requests.post(URLs.USER_LOGIN, json=payload)
 
         with allure.step("Проверяем успешную авторизацию"):
             assert response.status_code == 200
@@ -33,7 +33,7 @@ class TestLoginUser:
                 "email": "wrong@example.com", 
                 "password": "wrongpassword"
             }
-            response = requests.post(URLs.BASE_URL + URLs.USER_LOGIN, json=payload)
+            response = requests.post(URLs.USER_LOGIN, json=payload)
         with allure.step("Проверяем ошибку авторизации"):
             assert response.status_code == 401
             assert response.json()["success"] == False
@@ -47,7 +47,7 @@ class TestLoginUser:
     
     def test_login_without_required_fields_fails(self, payload, missing_field):
         with allure.step(f"Пытаемся залогиниться без {missing_field}"):
-            response = requests.post(URLs.BASE_URL + URLs.USER_LOGIN, json=payload)
+            response = requests.post(URLs.USER_LOGIN, json=payload)
         with allure.step("Проверяем ошибку валидации"):
             assert response.status_code == 401
             assert response.json()["success"] == False

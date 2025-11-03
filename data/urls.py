@@ -4,16 +4,13 @@ class URLs:
     BASE_URL = 'https://stellarburgers.education-services.ru/api'
 
 
-    USER_REGISTER = '/auth/register'
-    USER_LOGIN = '/auth/login'
-    USER_LOGOUT = '/auth/logout'
-    USER_TOKEN = '/auth/token'
-    USER_INFO = '/auth/user'
+    USER_REGISTER = BASE_URL + '/auth/register'
+    USER_LOGIN = BASE_URL + '/auth/login'
+    USER_LOGOUT = BASE_URL + '/auth/logout'
+    USER_TOKEN = BASE_URL + '/auth/token'
+    USER_INFO = BASE_URL + '/auth/user'
 
+    ORDERS = BASE_URL + '/orders'
+    ORDERS_ALL = BASE_URL + '/orders/all'
 
-    ORDERS = '/orders'
-    ORDERS_ALL = '/orders/all'
-
-
-    INGREDIENTS = '/ingredients'
-
+    INGREDIENTS = BASE_URL + '/ingredients'
